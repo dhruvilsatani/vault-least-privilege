@@ -1,0 +1,48 @@
+root token: 
+== setup (root)
+Vault v2.2.2 (c56e7e670bd8c79104c27b6c10138226538a6db2), built 2026-11-11T13:53:02Z
+secret/ is a kv v2 mount
+demo-a and demo-b don't exist yet
+Success! Uploaded policy: demo-a-reader
+app token created (not shown). policies / token_policies / identity_policies: ['demo-a-reader'] ['demo-a-reader'] None
+  ok    app token has only demo-a-reader
+
+== 1. secrets don't exist yet (app token)
+  ok    create demo-a (cli) -> 403 permission denied
+  ok    create demo-a (api POST) -> 403
+  ok    root: demo-a still doesn't exist
+  ok    create demo-b (cli) -> 403 permission denied
+  ok    create demo-b (api POST) -> 403
+  ok    root: demo-b still doesn't exist
+
+== 2. root creates both secrets with dummy values
+demo-a=dummy-a, demo-b=dummy-b
+
+== 3. secrets exist (app token)
+  ok    read demo-a (cli) -> dummy-a
+  ok    read demo-a (api GET) -> 200
+  ok    read demo-b (cli) -> 403 permission denied
+  ok    read demo-b (api GET) -> 403
+  ok    update demo-a (cli) -> 403 permission denied
+  ok    update demo-a (api POST) -> 403
+  ok    root: demo-a unchanged (dummy-a)
+  ok    update demo-b (cli) -> 403 permission denied
+  ok    update demo-b (api POST) -> 403
+  ok    root: demo-b unchanged (dummy-b)
+
+== 4. policy administration (app token)
+root created assessment-existing, assessment-new doesn't exist
+  ok    list policies (cli) -> 403 permission denied
+  ok    list policies (api LIST) -> 403
+  ok    read assessment-existing (cli) -> 403 permission denied
+  ok    read assessment-existing (api GET) -> 403
+  ok    create assessment-new (cli) -> 403 permission denied
+  ok    create assessment-new (api POST) -> 403
+  ok    update assessment-existing (cli) -> 403 permission denied
+  ok    update assessment-existing (api POST) -> 403
+  ok    delete assessment-existing (cli) -> 403 permission denied
+  ok    delete assessment-existing (api DELETE) -> 403
+  ok    root: assessment-new still doesn't exist
+  ok    root: assessment-existing still there
+
+== 29 passed, 0 failed
